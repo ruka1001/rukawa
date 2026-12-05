@@ -552,7 +552,7 @@ const transferBank={
 Object.assign(examBank, EXTRA_EXAM_BANK);
 Object.assign(authoredVariants, EXTRA_AUTHORED_VARIANTS);
 Object.assign(transferBank, EXTRA_TRANSFER_BANK);
-const questionPools=Object.fromEntries(Object.keys(examBank).map(k=>[k,[examBank[k],...(authoredVariants[k]?[authoredVariants[k]]:[])].filter(Boolean)]));
+const questionPools=Object.fromEntries(Object.values(SUBJECT_CONCEPTS).flat().map(k=>[k,[examBank[k],...(authoredVariants[k]?[authoredVariants[k]]:[]),...(REAL_EXAM_BANK[k]||[])].filter(Boolean)]));
 function pickQuestion(concept){const pool=questionPools[concept]||[examBank[concept]];const last=localStorage.getItem("lastQuestion_"+concept);let choices=pool.filter(q=>q.title!==last);if(!choices.length)choices=pool;const q=choices[Math.floor(Math.random()*choices.length)];localStorage.setItem("lastQuestion_"+concept,q.title);return q;}
 
 function renderQuestion(containerId,q,mode="original"){
@@ -749,6 +749,7 @@ async function submitDiagnosis(){
    setPhase(5);
    $("reportArea").classList.remove("hidden");
    $("reportArea").innerHTML="<h3>本轮诊断已完成</h3><p>你已经完成同伴错误诊断。这个概念目前还没有第二道经过核实的同概念真题，因此暂不拿其他概念的题目冒充迁移练习。题库补充后即可开放。</p>";
+    addNextRoundControl($("reportArea"));
    $("notice").textContent="本轮诊断已完成！这个概念的第二道真实迁移题还在补充中。";
   }else{
    const transferOriginal=isOriginalQuestion(state.transfer);
@@ -791,11 +792,20 @@ async function submitTransfer(){
   if(!state.earnedTransfer){awardXP(30,"完成独立迁移");state.earnedTransfer=true;completeLearningDay();}
   $("reportArea").classList.remove("hidden");
   $("reportArea").innerHTML="<h3>本轮学习完成</h3><p>你完成了诊断性提问、错误识别、解释修正和真实试题迁移。</p><p style='margin-top:12px;white-space:pre-wrap'>"+escapeHtml(final)+"</p><button class='btn secondary' style='margin-top:12px' onclick='window.print()'>打印本轮记录</button>";
+  addNextRoundControl($("reportArea"));
   setPhase(5);$("notice").textContent="本轮结束。回顾一下：你是否真正抓住了同伴推理中的关键漏洞？";
  }catch(e){addMsg("ai","迁移评价失败："+e.message)}
  finally{setBusy(false)}
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addNextRoundControl(container){
+ if(!container||document.getElementById("nextRoundBtn"))return;
+ const btn=document.createElement("button");
+ btn.type="button";btn.id="nextRoundBtn";btn.className="btn primary";
+ btn.style.marginTop="12px";btn.style.marginRight="8px";btn.textContent="开始下一轮";
+ btn.addEventListener("click",()=>{start();if(window.scrollTo)window.scrollTo({top:0,behavior:"smooth"});});
+ container.appendChild(btn);
+}
 const conceptsBySubject=SUBJECT_CONCEPTS;
 function updateQuickStartHint(){const hint=$("quickStartHint");if(hint)hint.textContent="当前选择："+$("subject").value+" · "+$("concept").value;}
 function fillConcepts(){const subject=$("subject").value,el=$("concept");el.innerHTML="";(conceptsBySubject[subject]||[]).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;el.appendChild(o)});state.subject=subject;state.concept=el.value;updateQuickStartHint();}
