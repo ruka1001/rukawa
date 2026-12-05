@@ -59,7 +59,20 @@ main{max-width:1120px;margin:30px auto;padding:0 20px 60px}.intro{display:flex;j
 @keyframes recordPulse{to{box-shadow:0 0 0 5px rgba(211,75,75,.12)}}
 .attachment-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.attachment-item{font-size:11px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#f7f9fb;color:var(--muted)}.attachment-item img{display:block;max-width:130px;max-height:100px;object-fit:contain;margin-bottom:4px;border-radius:5px}.hidden{display:none!important}.loading{display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-size:12px}.dot{width:6px;height:6px;border-radius:50%;background:#8ca4c2;animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.25;transform:translateY(-3px)}}
 footer{max-width:1120px;margin:0 auto;padding:0 20px 30px;color:#8a96a4;font-size:11px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static}.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.step{display:grid;justify-items:center;text-align:center;padding:7px 2px;font-size:10px}.step .num{margin:auto}.side hr,.side .config{display:none}.intro{display:block}.header-right .pill{display:none}.task-card iframe{height:420px}.original-head{display:block}.original-head a{display:inline-block;margin-top:6px}}
+.start-guide{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 18px;box-shadow:0 8px 24px rgba(28,48,72,.05)}
+.start-guide-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.start-guide-num{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--blue)}
+.start-guide-head h2{margin:0;font-size:18px}
+.start-guide-head p{margin:0;font-size:12px;color:var(--muted)}
+.start-guide-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 14px}
+.start-guide-step{background:#f7f9fc;border:1px solid #e8edf3;border-radius:11px;padding:11px 12px}
+.start-guide-step b{display:block;font-size:11px;color:var(--blue);margin-bottom:4px}
+.start-guide-step strong{display:block;font-size:13px}
+.start-guide-step p{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+.start-guide-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.start-guide-actions .btn{min-width:140px}
+@media(max-width:640px){.start-guide-row{grid-template-columns:1fr}.start-guide-actions{align-items:stretch;flex-direction:column}.start-guide-actions .btn{width:100%}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static}.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.step{display:grid;justify-items:center;text-align:center;padding:7px 2px;font-size:10px}.step .num{margin:auto}.side hr{display:none}.side .config{display:block}.intro{display:block}.header-right .pill{display:none}.task-card iframe{height:420px}.original-head{display:block}.original-head a{display:inline-block;margin-top:6px}}
 
 /* 学习激励系统 */
 .rewardbar{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin:0 0 18px}
@@ -92,10 +105,10 @@ body.dark-mode .composer-actions small{color:#aab7c7}
 body.dark-mode footer{background:#111a26;color:#9eacbd;border-color:#354456}
 /* 深色模式配色 */
 body.dark-mode{--ink:#e7edf5;--muted:#aab7c7;--line:#354456;--paper:#111a26;--white:#1b2735;--blue2:#263d59;--green2:#203c34;--orange2:#493526;background:var(--paper);color:var(--ink)}
-body.dark-mode header,body.dark-mode .panel,body.dark-mode .rewardtile,body.dark-mode .settings-card{background:var(--white);color:var(--ink);border-color:var(--line)}
+body.dark-mode header,body.dark-mode .panel,body.dark-mode .rewardtile,body.dark-mode .settings-card,body.dark-mode .start-guide{background:var(--white);color:var(--ink);border-color:var(--line)}
 body.dark-mode .pill,body.dark-mode input,body.dark-mode select,body.dark-mode textarea{background:#202e3e;color:var(--ink);border-color:#405166}
 body.dark-mode .step.active{background:var(--blue2);color:#c5d9f3}body.dark-mode .questline{background:#202f40;border-color:#354b63;color:var(--ink)}
-body.dark-mode .onboarding-card,body.dark-mode .entry-card{background:var(--white);color:var(--ink)}body.dark-mode .onboarding-point{background:#243345}body.dark-mode .settings-close{background:#2b3a4c;color:var(--ink)}
+body.dark-mode .onboarding-card,body.dark-mode .entry-card,body.dark-mode .start-guide-step{background:var(--white);color:var(--ink)}body.dark-mode .onboarding-point,body.dark-mode .start-guide-step{background:#243345;border-color:#354b63}body.dark-mode .settings-close{background:#2b3a4c;color:var(--ink)}
 body.dark-mode .rewardtile,body.dark-mode .panel{box-shadow:0 12px 36px rgba(0,0,0,.18)}body.dark-mode .color-choice{border-color:#1b2735}
 body.dark-mode .step.done .num{background:#203c34;border-color:#355e50}body.dark-mode .badge-pop{background:#493a25;color:#f0c887}
 body.dark-mode .field label,body.dark-mode .hint{color:var(--muted)}body.dark-mode hr{border-color:var(--line)}
@@ -217,6 +230,15 @@ body.dark-mode .field label,body.dark-mode .hint{color:var(--muted)}body.dark-mo
    <div class="topline"><div><div class="stage" id="stageTitle">阶段一：选择概念，开始挑战</div><div class="stage-desc" id="stageDesc">选择高中数学或物理概念</div></div><span class="pill" id="statusPill">等待开始</span></div>
    <div class="content">
     <div class="welcome" id="welcome"><h2>欢迎来到概念诊断实验室</h2><p>你将与一位“装懂同伴”展开对话。请记住：答案看起来正确，不代表推理一定正确。真正重要的是你能否提出关键问题。</p></div>
+    <div class="start-guide" id="startGuide">
+     <div class="start-guide-head"><div class="start-guide-num">HOW TO START</div><h2>三步开始探索</h2><p>装懂同伴会给出一个“看起来正确”的解释，你的任务是追问到漏洞现形。</p></div>
+     <div class="start-guide-row">
+      <div class="start-guide-step"><b>01</b><strong>选择概念</strong><p>在左侧选择学科与概念，也可以用下方按钮直接开始。</p></div>
+      <div class="start-guide-step"><b>02</b><strong>追问到底</strong><p>用问题检查条件、依据和公式适用范围，不要急着给答案。</p></div>
+      <div class="start-guide-step"><b>03</b><strong>诊断迁移</strong><p>找到漏洞后完成选择题，再独立做一道迁移题。</p></div>
+     </div>
+     <div class="start-guide-actions"><button class="btn primary" id="quickStartBtn" type="button">开始挑战</button><span class="hint" id="quickStartHint">当前选择：物理 · 理想气体状态变化</span></div>
+    </div>
     <div id="originalQuestionCard" class="task-card hidden">
       <div class="original-head"><div><h3 id="originalTitle">高考原卷题目</h3><div class="hint" id="originalMeta"></div></div><a id="originalLink" href="#" target="_blank" rel="noopener">查看原卷 PDF（备用）</a></div>
       <div id="originalQuestionBody" class="question-body"></div>
@@ -278,6 +300,7 @@ window.MathJax = {
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="questions.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 // 新手引导：首次进入自动展示，也可通过右上角“使用说明”重新打开。
@@ -526,7 +549,10 @@ const transferBank={
  analysis:""
 }]
 };
-const questionPools=Object.fromEntries(Object.keys(examBank).map(k=>[k,[examBank[k]]]));
+Object.assign(examBank, EXTRA_EXAM_BANK);
+Object.assign(authoredVariants, EXTRA_AUTHORED_VARIANTS);
+Object.assign(transferBank, EXTRA_TRANSFER_BANK);
+const questionPools=Object.fromEntries(Object.keys(examBank).map(k=>[k,[examBank[k],...(authoredVariants[k]?[authoredVariants[k]]:[])].filter(Boolean)]));
 function pickQuestion(concept){const pool=questionPools[concept]||[examBank[concept]];const last=localStorage.getItem("lastQuestion_"+concept);let choices=pool.filter(q=>q.title!==last);if(!choices.length)choices=pool;const q=choices[Math.floor(Math.random()*choices.length)];localStorage.setItem("lastQuestion_"+concept,q.title);return q;}
 
 function renderQuestion(containerId,q,mode="original"){
@@ -535,12 +561,16 @@ function renderQuestion(containerId,q,mode="original"){
 }
 function showOriginalQuestion(){
  const q=state.activeQuestion||examBank[state.concept];if(!q)return;
+ const original=isOriginalQuestion(q);
  $("originalQuestionCard").classList.remove("hidden");$("originalTitle").textContent=q.title;$("originalMeta").textContent=q.meta;
- $("originalLink").textContent="查看原卷（PDF）";$("originalLink").href=q.url+"#page="+(q.page||1);
- $("questionSourceNote").textContent="";
+ $("originalLink").textContent=original?"原创练习（无外部链接）":"查看原卷（PDF）";
+ $("originalLink").href=original?"#":q.url+"#page="+(q.page||1);
+ $("originalLink").classList.toggle("hidden",original);
+ $("questionSourceNote").textContent=original?"本题为原创概念诊断练习，不属于任何高考原卷。":"题干与选项直接呈现在下方，便于阅读和互动；链接用于回看原卷。";
  renderQuestion("originalQuestionBody",q);
 }
-async function start(){state.subject=$("subject").value;state.concept=$("concept").value;state.history=[];state.turns=0;state.hints=0;state.initial=null;state.diagnosis=null;state.diagnosisQuiz=null;state.aiCorrected=false;state.report=null;state.attachments=[];state.earnedDiagnosis=false;state.earnedTransfer=false;state.activeQuestion=pickQuestion(state.concept);$("chat").innerHTML="";$("welcome").classList.add("hidden");$("reportArea").classList.add("hidden");$("transferArea").classList.add("hidden");$("diagnosisArea").classList.add("hidden");$("diagnosisNote").value="";$("transferAnswer").value="";$("transferImageInput").value="";$("transferFileInput").value="";$("attachmentPreview").innerHTML="";showOriginalQuestion();setPhase(1);addMsg("student",`我想考考你：${state.concept}。请你结合上方题目，解释你的解题思路。`);setBusy(true);
+function isOriginalQuestion(q){return !!q&&(q.isOriginal===true||/原创|非真题|概念变式/.test(q.meta||""));}
+async function start(){state.subject=$("subject").value;state.concept=$("concept").value;state.history=[];state.turns=0;state.hints=0;state.initial=null;state.diagnosis=null;state.diagnosisQuiz=null;state.aiCorrected=false;state.report=null;state.attachments=[];state.earnedDiagnosis=false;state.earnedTransfer=false;state.activeQuestion=pickQuestion(state.concept);$("chat").innerHTML="";$("welcome").classList.add("hidden");if($("startGuide"))$("startGuide").classList.add("hidden");$("reportArea").classList.add("hidden");$("transferArea").classList.add("hidden");$("diagnosisArea").classList.add("hidden");$("diagnosisNote").value="";$("transferAnswer").value="";$("transferImageInput").value="";$("transferFileInput").value="";$("attachmentPreview").innerHTML="";showOriginalQuestion();setPhase(1);addMsg("student",`我想考考你：${state.concept}。请你结合上方题目，解释你的解题思路。`);setBusy(true);
 try{const first=state.activeQuestion.analysis;state.initial=first;state.history=[{role:"assistant",content:first}];addMsg("ai",first,"同伴对本轮题目的分析");$("notice").textContent="题目已载入。当前选择模型："+getModel()+"。请结合上方题目，追问同伴分析中的依据与逻辑。";}catch(e){addMsg("ai","载入题目时遇到问题："+e.message);setPhase(0)}finally{setBusy(false)}}
 async function send(){
  const msg=$("message").value.trim();if(!msg||state.phase!==1||state.busy)return;
@@ -554,7 +584,12 @@ async function send(){
    $("composerHint").textContent="你已经找到关键线索，可以进入下一阶段了。";
   }else if(state.turns>=2){$("notice").textContent="你已经追问了几轮。如果觉得漏洞找到了，可以点击下方按钮进入诊断；不确定也可以继续追问。";}
   state.history.push({role:"assistant",content:answer});addMsg("ai",answer);$("finishChatBtn").classList.remove("hidden");
- }catch(e){addMsg("ai","这次没有成功回复："+e.message+"。请检查网络、Key 或模型名称后重试。")}
+ }catch(e){
+  let fallback="";
+  try{fallback=mockReply(msg,state.turns)}catch(_){}
+  if(fallback){state.history.push({role:"assistant",content:fallback});addMsg("ai",fallback,"离线回复");$("finishChatBtn").classList.remove("hidden");$("notice").textContent="在线对话暂时不可用，已切换为离线同伴回复；后续诊断仍建议联网以获得个性化反馈。";}
+  else addMsg("ai","这次没有成功回复："+e.message+"。请检查网络、Key 或模型名称后重试。");
+ }
  finally{setBusy(false)}
 }
 function mockReply(msg,turn){
@@ -716,8 +751,11 @@ async function submitDiagnosis(){
    $("reportArea").innerHTML="<h3>本轮诊断已完成</h3><p>你已经完成同伴错误诊断。这个概念目前还没有第二道经过核实的同概念真题，因此暂不拿其他概念的题目冒充迁移练习。题库补充后即可开放。</p>";
    $("notice").textContent="本轮诊断已完成！这个概念的第二道真实迁移题还在补充中。";
   }else{
+   const transferOriginal=isOriginalQuestion(state.transfer);
    $("transferSource").textContent=state.transfer.meta;
-   $("transferLink").href=state.transfer.sourceUrl||state.transfer.url;
+   $("transferLink").textContent=transferOriginal?"原创迁移练习（无外部来源）":"查看原题来源";
+   $("transferLink").href=transferOriginal?"#":(state.transfer.sourceUrl||state.transfer.url);
+   $("transferLink").classList.toggle("hidden",transferOriginal);
    renderQuestion("transferQuestion",state.transfer,"transfer");
    setPhase(4);
    $("notice").textContent="诊断反馈已生成。你可以先阅读上方的诊断结果，再继续完成独立迁移挑战。";
@@ -758,10 +796,12 @@ async function submitTransfer(){
  finally{setBusy(false)}
 }
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-const conceptsBySubject={"物理":["理想气体状态变化","牛顿第二定律与连接体","理想变压器"],"数学":["概率与统计","导数及其应用","椭圆与解析几何"]};
-function fillConcepts(){const subject=$("subject").value,el=$("concept");el.innerHTML="";(conceptsBySubject[subject]||[]).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;el.appendChild(o)});state.subject=subject;state.concept=el.value;}
+const conceptsBySubject=SUBJECT_CONCEPTS;
+function updateQuickStartHint(){const hint=$("quickStartHint");if(hint)hint.textContent="当前选择："+$("subject").value+" · "+$("concept").value;}
+function fillConcepts(){const subject=$("subject").value,el=$("concept");el.innerHTML="";(conceptsBySubject[subject]||[]).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;el.appendChild(o)});state.subject=subject;state.concept=el.value;updateQuickStartHint();}
 $("subject").addEventListener("change",fillConcepts);fillConcepts();
-$("startBtn").addEventListener("click",start);$("sendBtn").addEventListener("click",send);$("submitDiagnosis").addEventListener("click",submitDiagnosis);$("submitTransfer").addEventListener("click",submitTransfer);async function addTransferFiles(files){try{await readAttachments([...files]);$("notice").textContent="附件已添加。提交时将随答案一起发送。";}catch(err){$("notice").textContent="附件读取失败："+err.message;}}
+$("subject").addEventListener("change",fillConcepts);$("concept").addEventListener("change",updateQuickStartHint);
+$("startBtn").addEventListener("click",start);$("sendBtn").addEventListener("click",send);$("submitDiagnosis").addEventListener("click",submitDiagnosis);$("submitTransfer").addEventListener("click",submitTransfer);if($("quickStartBtn"))$("quickStartBtn").addEventListener("click",()=>{if(state.phase===0)start();});async function addTransferFiles(files){try{await readAttachments([...files]);$("notice").textContent="附件已添加。提交时将随答案一起发送。";}catch(err){$("notice").textContent="附件读取失败："+err.message;}}
 $("imageInputBtn").addEventListener("click",()=>$("transferImageInput").click());
 $("fileInputBtn").addEventListener("click",()=>$("transferFileInput").click());
 $("transferImageInput").addEventListener("change",e=>addTransferFiles(e.target.files));

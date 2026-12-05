@@ -7,3 +7,5 @@
 5. 等待 GitHub Actions 构建完成后，在 Pages 页面点击 Visit site。
 
 注意：网页使用浏览器端调用 SiliconFlow API。演示者需要在页面中自行输入 API Key；不要将 API Key 写入公开仓库文件。
+
+题库扩展：新增概念和题目统一放在 questions.js 中（SUBJECT_CONCEPTS、EXTRA_EXAM_BANK、EXTRA_AUTHORED_VARIANTS、EXTRA_TRANSFER_BANK）。修改后只需重新部署仓库即可。
