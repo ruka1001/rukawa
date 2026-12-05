@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=2160">
+<title>装懂同伴 · 概念诊断实验室 海报</title>
+<style>
+html,body{width:2160px;height:3840px;margin:0;padding:0;background:#efe9dd;overflow:hidden}
+*{box-sizing:border-box}
+.poster{position:relative;width:2160px;height:3840px;background:#f6f1e7;color:#17233a;display:grid;grid-template-rows:auto auto auto auto auto auto auto auto auto;gap:0;padding:76px 84px 0}
+.kicker{display:inline-block;font-size:34px;font-weight:800;letter-spacing:.24em;color:#b23b2d;text-transform:uppercase;margin-bottom:18px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;font-weight:700}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.masthead{display:flex;justify-content:space-between;align-items:flex-end;gap:60px;border-bottom:5px solid #17233a;padding-bottom:42px}
+.masthead h1{font-size:180px;line-height:.95;letter-spacing:.04em}
+.masthead p{font-size:40px;color:#5a667b;margin-top:14px;letter-spacing:.06em}
+.mast-meta{display:flex;align-items:center;gap:26px;text-align:right}
+.mast-meta img{width:170px;height:170px;display:block;border:2px solid #17233a;border-radius:18px}
+.mast-meta span{display:block;font-size:28px;line-height:1.4;color:#5a667b;max-width:340px}
+.mast-meta .name{font-size:30px;color:#17233a;font-weight:800}
+.hero{display:grid;grid-template-columns:1fr 560px;gap:80px;align-items:center;padding:70px 0 60px}
+.hero h2{font-size:126px;line-height:1.12;letter-spacing:.02em}
+.hero .hero-claim{margin-top:42px;font-size:42px;line-height:1.75;color:#455167;max-width:1150px}
+.hero .big-seal{width:560px;height:320px;border:4px solid #17233a;border-radius:42px;display:grid;place-items:center;text-align:center;padding:38px;background:#fffdf7;transform:rotate(1deg)}
+.hero .big-seal b{display:block;font-family:"Songti SC",serif;font-size:64px;line-height:1.35;color:#b23b2d}
+.hero .big-seal span{font-size:34px;color:#3b4659;margin-top:14px}
+.audience{display:flex;gap:26px;padding-bottom:56px}
+.audience .tag{flex:1;border:3px solid #17233a;border-radius:999px;padding:24px 28px;text-align:center;font-size:36px;font-weight:800;background:#fffdf7}
+.section{padding:60px 0 58px;border-top:3px solid #d8cfc0}
+.section-no{font-size:30px;font-weight:800;letter-spacing:.18em;color:#b23b2d;display:block;margin-bottom:22px}
+.section h3{font-size:76px;line-height:1.22;letter-spacing:.02em}
+.need{display:grid;grid-template-columns:1.35fr 1fr;gap:60px;align-items:center}
+.need p.big{font-size:44px;line-height:1.75;color:#38445a;margin-top:28px}
+.need .stat-panel{display:grid;gap:28px}
+.stat{background:#fffdf7;border:3px solid #17233a;border-radius:28px;padding:36px 38px;display:flex;align-items:baseline;gap:26px}
+.stat b{font-family:"Songti SC",serif;font-size:88px;color:#b23b2d;white-space:nowrap}
+.stat span{font-size:30px;line-height:1.5;color:#5a667b}
+.mechanism{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:44px}
+.mech{border:3px solid #17233a;border-radius:24px;background:#fffdf7;padding:34px 30px;min-height:330px}
+.mech b{display:block;font-size:72px;font-family:"Songti SC",serif;color:#b23b2d;margin-bottom:16px}
+.mech strong{display:block;font-size:42px;margin-bottom:20px}
+.mech p{font-size:30px;line-height:1.68;color:#566177}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin-top:44px}
+.three .col{border:3px solid #17233a;border-radius:24px;background:#fffdf7;padding:34px}
+.three .col b{display:block;font-size:38px;margin-bottom:16px;color:#17233a}
+.three .col p{font-size:30px;line-height:1.66;color:#566177}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:44px}
+.step{border:3px solid #17233a;border-radius:22px;background:#fffdf7;padding:26px 22px 24px;min-height:270px;position:relative}
+.step b{display:block;font-size:44px;color:#b23b2d;font-family:"Songti SC",serif;margin-bottom:12px}
+.step strong{display:block;font-size:30px;line-height:1.4;margin-bottom:10px}
+.step span{font-size:23px;line-height:1.5;color:#5a667b}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-26px;top:50%;transform:translateY(-50%);font-size:46px;color:#b23b2d;z-index:2}
+.shot{display:grid;grid-template-columns:560px 1fr;gap:56px;align-items:start}
+.phone{border:5px solid #17233a;border-radius:44px;background:#f1eadd;overflow:hidden;box-shadow:0 24px 60px rgba(23,35,58,.12)}
+.phone .top{background:#17233a;color:#fffdf7;padding:26px 28px;font-size:32px;font-weight:800}
+.phone .room{padding:30px}
+.bubble{border-radius:22px;padding:26px 28px;margin:0 0 22px;font-size:29px;line-height:1.65}
+.bubble.peer{background:#fffdf7;border:3px solid #17233a}
+.bubble.student{background:#e3eef6;border:3px solid #7ba0c4;margin-left:70px}
+.bubble.correct{background:#e7f3ea;border:3px solid #4c8a63}
+.shot-aside h3{font-size:76px}
+.shot-aside p{font-size:38px;line-height:1.75;color:#38445a;margin-top:26px}
+.diff table{width:100%;border-collapse:collapse;margin-top:42px;background:#fffdf7}
+.diff th,.diff td{border:3px solid #17233a;padding:26px 28px;font-size:31px;line-height:1.5;vertical-align:top}
+.diff th{background:#17233a;color:#fffdf7;font-size:34px;font-weight:800}
+.diff td.row-label{font-weight:800;background:#f1eadd;width:330px}
+.diff td.good{background:#e7f3ea}
+.effects{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:44px}
+.effect{border:3px solid #17233a;border-radius:24px;background:#fffdf7;padding:32px;text-align:center}
+.effect b{display:block;font-size:86px;font-family:"Songti SC",serif;color:#b23b2d}
+.effect span{font-size:28px;line-height:1.5;color:#566177;display:block;margin-top:10px}
+.status-note{margin-top:34px;padding:30px 34px;border:3px dashed #b23b2d;border-radius:22px;font-size:32px;line-height:1.7;color:#5a667b;background:#fff8ef}
+.goals{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:44px}
+.goal{border-top:8px solid #b23b2d;padding:24px 10px 10px}
+.goal b{display:block;font-size:34px;margin-bottom:14px}
+.goal span{font-size:28px;line-height:1.55;color:#566177}
+.footer{display:grid;grid-template-columns:620px 1fr;gap:60px;align-items:center;background:#17233a;color:#fffdf7;margin:64px -84px 0;padding:70px 84px}
+.footer .qr img{width:330px;height:330px;display:block;border-radius:22px}
+.footer .qr b{display:block;font-size:62px;margin-bottom:14px;font-family:"Songti SC",serif}
+.footer .qr p{font-size:32px;color:#c8d2e1}
+.footer .sign{font-size:30px;line-height:1.8;text-align:right;color:#c8d2e1}
+.footer .sign b{color:#fffdf7;font-size:40px;display:block;margin-bottom:8px}
+</style>
+</head>
+<style>
+.poster{padding:56px 64px 0;display:block}
+.masthead{padding-bottom:26px;border-width:4px}
+.masthead h1{font-size:118px}
+.masthead p{font-size:30px;margin-top:10px}
+.mast-meta{gap:18px}
+.mast-meta img{width:128px;height:128px}
+.mast-meta span{font-size:23px}
+.mast-meta .name{font-size:26px}
+.hero{padding:38px 0 34px;gap:46px;grid-template-columns:1fr 480px}
+.hero h2{font-size:88px}
+.hero .hero-claim{margin-top:30px;font-size:33px;line-height:1.62}
+.hero .big-seal{width:480px;height:230px;border-radius:34px;padding:24px}
+.hero .big-seal b{font-size:50px}
+.hero .big-seal span{font-size:27px;margin-top:10px}
+.audience{gap:18px;padding-bottom:32px}
+.audience .tag{padding:16px 18px;font-size:29px}
+.section{padding:34px 0 32px;border-top-width:2px}
+.section-no{font-size:24px;margin-bottom:14px}
+.section h3{font-size:50px}
+.need{grid-template-columns:1.3fr 1fr;gap:36px}
+.need p.big{font-size:34px;margin-top:20px;line-height:1.6}
+.stat-panel{gap:18px}
+.stat{border-radius:20px;padding:22px 24px;gap:16px}
+.stat b{font-size:62px}
+.stat span{font-size:23px}
+.mechanism{gap:16px;margin-top:28px}
+.mech{min-height:220px;padding:22px 20px;border-radius:18px}
+.mech b{font-size:48px;margin-bottom:10px}
+.mech strong{font-size:31px;margin-bottom:12px}
+.mech p{font-size:24px;line-height:1.52}
+.steps{gap:12px;margin-top:28px}
+.step{min-height:196px;padding:18px 16px 16px;border-radius:16px}
+.step b{font-size:32px;margin-bottom:8px}
+.step strong{font-size:25px;margin-bottom:8px}
+.step span{font-size:19px}
+.step:not(:last-child)::after{right:-16px;font-size:32px}
+.shot{grid-template-columns:460px 1fr;gap:38px}
+.phone{border-width:4px;border-radius:32px}
+.phone .top{padding:18px 20px;font-size:26px}
+.phone .room{padding:20px}
+.bubble{border-radius:16px;padding:18px 20px;margin-bottom:14px;font-size:23px;line-height:1.5}
+.bubble.student{margin-left:46px}
+.shot-aside h3{font-size:52px}
+.shot-aside p{font-size:30px;margin-top:18px;line-height:1.6}
+.diff table{margin-top:28px}
+.diff th,.diff td{padding:17px 18px;font-size:24px;line-height:1.42}
+.diff th{font-size:27px}
+.diff td.row-label{width:260px}
+.effects{gap:16px;margin-top:28px}
+.effect{padding:22px;border-radius:18px}
+.effect b{font-size:60px}
+.effect span{font-size:22px;margin-top:8px;line-height:1.4}
+.status-note{margin-top:24px;padding:22px 24px;font-size:25px;line-height:1.55}
+.goals{gap:18px;margin-top:28px}
+.goal{padding:16px 4px 6px;border-top-width:6px}
+.goal b{font-size:27px;margin-bottom:10px}
+.goal span{font-size:22px;line-height:1.45}
+.footer{display:grid;grid-template-columns:500px 1fr;gap:38px;align-items:center;margin:36px 0 0;padding:44px 48px}
+.footer .qr img{width:240px;height:240px;border-radius:16px}
+.footer .qr b{font-size:48px;margin-bottom:10px}
+.footer .qr p{font-size:26px}
+.footer .sign{font-size:23px;line-height:1.7}
+.footer .sign b{font-size:31px;margin-bottom:6px}
+</style>
+<style>
+.poster{padding:42px 56px 0}
+.masthead{padding-bottom:18px}
+.masthead h1{font-size:96px}
+.masthead p{font-size:26px;margin-top:8px}
+.mast-meta img{width:112px;height:112px}
+.mast-meta span{font-size:20px}
+.mast-meta .name{font-size:23px}
+.hero{padding:26px 0 24px;gap:34px;grid-template-columns:1fr 420px}
+.hero h2{font-size:66px}
+.hero .hero-claim{margin-top:20px;font-size:27px;line-height:1.5}
+.hero .big-seal{width:420px;height:170px;border-radius:26px;padding:18px}
+.hero .big-seal b{font-size:37px}
+.hero .big-seal span{font-size:21px;margin-top:8px}
+.audience{gap:12px;padding-bottom:20px}
+.audience .tag{padding:10px 14px;font-size:23px}
+.section{padding:18px 0 16px;border-top-width:2px}
+.section-no{font-size:20px;margin-bottom:8px}
+.section h3{font-size:38px}
+.need{gap:26px}
+.need p.big{font-size:27px;margin-top:14px;line-height:1.5}
+.stat-panel{gap:12px}
+.stat{border-radius:16px;padding:16px 18px;gap:12px}
+.stat b{font-size:46px}
+.stat span{font-size:19px}
+.mechanism{gap:12px;margin-top:18px}
+.mech{min-height:166px;padding:16px 14px;border-radius:14px}
+.mech b{font-size:38px;margin-bottom:6px}
+.mech strong{font-size:26px;margin-bottom:8px}
+.mech p{font-size:20px;line-height:1.42}
+.steps{gap:8px;margin-top:18px}
+.step{min-height:140px;padding:14px 12px 12px;border-radius:13px}
+.step b{font-size:27px;margin-bottom:6px}
+.step strong{font-size:22px;margin-bottom:6px}
+.step span{font-size:16px}
+.step:not(:last-child)::after{right:-11px;font-size:25px}
+.shot{gap:28px;grid-template-columns:400px 1fr}
+.phone{border-width:4px;border-radius:24px}
+.phone .top{padding:14px 16px;font-size:22px}
+.phone .room{padding:14px}
+.bubble{border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:19px;line-height:1.42}
+.bubble.student{margin-left:36px}
+.shot-aside h3{font-size:40px}
+.shot-aside p{font-size:24px;margin-top:12px;line-height:1.45}
+.diff table{margin-top:18px}
+.diff th,.diff td{padding:10px 12px;font-size:20px;line-height:1.32}
+.diff th{font-size:22px}
+.diff td.row-label{width:210px}
+.effects{gap:12px;margin-top:18px}
+.effect{padding:14px;border-radius:14px}
+.effect b{font-size:44px}
+.effect span{font-size:18px;margin-top:6px;line-height:1.35}
+.status-note{margin-top:12px;padding:14px 16px;font-size:20px;line-height:1.42}
+.goals{gap:12px;margin-top:18px}
+.goal{padding:10px 4px 4px;border-top-width:5px}
+.goal b{font-size:22px;margin-bottom:6px}
+.goal span{font-size:18px;line-height:1.38}
+.footer{margin-top:16px;padding:26px 34px;gap:26px;grid-template-columns:430px 1fr}
+.footer .qr img{width:190px;height:190px;border-radius:14px}
+.footer .qr b{font-size:38px;margin-bottom:6px}
+.footer .qr p{font-size:21px}
+.footer .sign{font-size:19px;line-height:1.55}
+.footer .sign b{font-size:26px;margin-bottom:4px}
+</style>
+<style>
+.poster{display:grid;grid-template-columns:1fr 1fr;gap:16px 30px;align-items:start;padding:42px 56px 0}
+.masthead,.hero,.audience,.footer{grid-column:1/-1}
+.masthead,.hero,.audience{margin:0}
+.steps{grid-template-columns:repeat(3,1fr);gap:12px}
+.steps .step{min-height:150px}
+.effects{grid-template-columns:repeat(2,1fr);gap:12px}
+.effects .effect{min-height:150px}
+.goals{grid-template-columns:1fr 1fr;gap:14px}
+.goals .goal{min-height:150px}
+.footer{grid-template-columns:340px 1fr;margin-top:6px;padding:20px 34px}
+.footer .qr img{width:150px;height:150px}
+.footer .qr b{font-size:30px}
+.footer .qr p{font-size:18px}
+.footer .sign{font-size:17px}
+.footer .sign b{font-size:22px}
+.status-note{grid-column:1/-1}
+</style>
+<body>
+<div class="poster">
+ <header class="masthead">
+  <div>
+   <span class="kicker">ZHUANGDONG PEER · AI CONCEPT DIAGNOSIS LAB</span>
+   <h1>装懂同伴</h1>
+   <p>概念诊断学习伙伴 Agent · 高中数学与物理</p>
+  </div>
+  <div class="mast-meta">
+   <img src="qr.png" alt="装懂同伴手机访问二维码">
+   <div><span>手机扫码<br>30 秒开始挑战</span><span class="name">设计：ruka1001</span></div>
+  </div>
+ </header>
+
+ <section class="hero">
+  <div>
+   <h2>看懂 ≠ 会做<br>会做 ≠ 真的懂</h2>
+   <p class="hero-claim">让一个“看起来懂了”的 AI 同学故意说错。学生追问三步，漏洞就会自己现形。</p>
+  </div>
+  <div class="big-seal"><div><b>“这题我会了”</b><span>换一个问法，真的还成立吗？</span></div></div>
+ </section>
+
+ <section class="audience">
+  <div class="tag">高中生</div><div class="tag">家长</div><div class="tag">一线教师</div><div class="tag">教学评审</div>
+ </section>
+
+ <section class="section need">
+  <div>
+   <span class="section-no">01 / 真实需求</span>
+   <h3>钱花了，题刷了，为什么一换问法就不会？</h3>
+   <p class="big">校外补习一年动辄数万元，但“看起来会了”和“真的懂了”之间，隔着一道平时看不见的漏洞。刷题能刷出熟练，却刷不出诊断。</p>
+  </div>
+  <div class="stat-panel">
+   <div class="stat"><b>数千亿元</b><span>公开行业观察：K12 校外培训市场规模量级</span></div>
+   <div class="stat"><b>数万元</b><span>许多家庭的年度校外学习支出（公开行业描述）</span></div>
+  </div>
+ </section>
+
+ <section class="section">
+  <span class="section-no">02 / 核心机制</span>
+  <h3>不是给答案，而是让漏洞现形</h3>
+  <div class="mechanism">
+   <div class="mech"><b>①</b><strong>同伴登场</strong><p>给出看似合理、实际藏有推理漏洞的解释，错误有设计、不显眼。</p></div>
+   <div class="mech"><b>②</b><strong>学生追问</strong><p>只能问，不能直接报答案：条件、依据、适用范围，逐个检查。</p></div>
+   <div class="mech"><b>③</b><strong>漏洞现形</strong><p>同伴坚持错误观点，在追问中暴露关键条件遗漏或概念混淆。</p></div>
+   <div class="mech"><b>④</b><strong>诊断迁移</strong><p>完成漏洞诊断题，再做独立迁移题，留下可验证的学习证据。</p></div>
+  </div>
+ </section>
+
+ <section class="section">
+  <span class="section-no">03 / 操作流程</span>
+  <h3>六步，拿到一个“真懂”的证据</h3>
+  <div class="steps">
+   <div class="step"><b>01</b><strong>选择概念</strong><span>数学或物理，共 38 个高中概念</span></div>
+   <div class="step"><b>02</b><strong>生成同伴</strong><span>载入真题与同伴第一段分析</span></div>
+   <div class="step"><b>03</b><strong>连续追问</strong><span>从依据、条件、适用范围找缺口</span></div>
+   <div class="step"><b>04</b><strong>完成诊断</strong><span>三道选择题判断漏洞与依据</span></div>
+   <div class="step"><b>05</b><strong>独立迁移</strong><span>新情境真实题，检验概念迁移</span></div>
+   <div class="step"><b>06</b><strong>得到反馈</strong><span>AI 逐项评价，并可开始下一轮</span></div>
+  </div>
+ </section>
+
+ <section class="section">
+  <span class="section-no">04 / 产品里长这样</span>
+  <h3>一段真实发生的追问</h3>
+  <div class="shot">
+   <div class="phone">
+    <div class="top">装懂同伴 · 理想气体状态变化</div>
+    <div class="room">
+     <div class="bubble peer"><b>同伴：</b>“气泡上浮体积变大，我认为气体膨胀时外界对气体做功，所以它应该放热……”</div>
+     <div class="bubble student"><b>你：</b>“温度不变时内能不变，第一定律里做功方向你真的分对了吗？”</div>
+     <div class="bubble correct"><b>同伴：</b>“这里我方向理解反了，是你追问让我确认了漏洞。谢谢你。”</div>
+    </div>
+   </div>
+   <div class="shot-aside">
+    <p>界面刻意不提示“哪里错了”：学生必须自己发现、自己说清，AI 才进入诊断阶段。这是产品区别于“解题助手”的核心交互。</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="section diff">
+  <span class="section-no">05 / 设计独特性</span>
+  <h3>和现有 AI 讲题、题库产品不一样</h3>
+  <table>
+   <thead><tr><th></th><th>传统讲题 / 刷题 App</th><th>通用 AI 答疑</th><th>装懂同伴</th></tr></thead>
+   <tbody>
+    <tr><td class="row-label">回答问题</td><td>讲答案、给解析</td><td>尽量答对</td><td class="good">故意藏漏洞，等你追问</td></tr>
+    <tr><td class="row-label">学习方式</td><td>题海重复</td><td>被动接受</td><td class="good">概念级追问 + 主动诊断</td></tr>
+    <tr><td class="row-label">练习资源</td><td>大量相似题</td><td>随机生成</td><td class="good">高考真题 + 原创双题池</td></tr>
+    <tr><td class="row-label">效果证据</td><td>正确率</td><td>对话记录</td><td class="good">漏洞诊断 + 独立迁移闭环</td></tr>
+   </tbody>
+  </table>
+ </section>
+
+ <section class="section">
+  <span class="section-no">06 / 现在的效果</span>
+  <h3>已可验证的进度</h3>
+  <div class="effects">
+   <div class="effect"><b>38</b><span>高中概念<br>（物理 20 · 数学 18）</span></div>
+   <div class="effect"><b>89</b><span>主轮诊断题目<br>（真题 + 原创变式）</span></div>
+   <div class="effect"><b>38</b><span>独立迁移题<br>每个概念至少一题</span></div>
+   <div class="effect"><b>PC + 手机</b><span>扫码直达，真机视口实测</span></div>
+  </div>
+  <div class="status-note">实证评估进展现状：已完成真实浏览器下的 PC / 移动端流程验证，二维码可扫描，页面无脚本错误、无横向溢出。下一阶段将开展 50 名高中生试用与前后测，进一步补充问卷、访谈和成绩对比数据。</div>
+ </section>
+
+ <section class="section">
+  <span class="section-no">07 / 接下来的目标</span>
+  <h3>从“能跑”到“被证明有效”</h3>
+  <div class="goals">
+   <div class="goal"><b>实证评估</b><span>50 名高中生试用 + 前后测，形成问卷与访谈证据。</span></div>
+   <div class="goal"><b>题源扩充</b><span>持续加入全国各省市真题，按年份与难度归档。</span></div>
+   <div class="goal"><b>教师学情</b><span>教师端报告：追踪每个概念的漏洞模式与迁移表现。</span></div>
+   <div class="goal"><b>结项材料</b><span>把效果数据与典型案例沉淀为可复用的正式报告。</span></div>
+  </div>
+ </section>
+ <footer class="footer">
+  <div class="qr"><img src="qr.png" alt="装懂同伴二维码"><b>手机扫码，马上见到“装懂同伴”</b><p>https://ruka1001.github.io/rukawa/</p></div>
+  <div class="sign"><b>装懂同伴 Agent</b>概念诊断实验室 · 高中数学与物理<br>设计：ruka1001</div>
+ </footer>
+</div>
+</body>
+</html>
