@@ -176,8 +176,6 @@ body.dark-mode .field label,body.dark-mode .hint{color:var(--muted)}body.dark-mo
 </header>
 <main>
  <section class="intro"><div><div class="eyebrow">THINK · QUESTION · REPAIR</div><h1>你来考考这个“懂了”的同学</h1><p>它会给出一个看似正确、实则藏有推理漏洞的解释。你的任务不是接受答案，而是通过追问发现问题、说明理由并修正解释。</p></div></section>
- <section class="rewardbar" aria-label="学习成长数据"><div class="rewardtile"><small>累计经验值 · LV.<span id="levelValue">1</span></small><strong><span id="xpValue">0</span> XP</strong><div class="xp-track"><div class="xp-fill" id="xpFill"></div></div></div><div class="rewardtile"><small>连续学习天数</small><strong>🔥 <span id="streakValue">0</span> 天</strong></div><div class="rewardtile"><small>已完成挑战</small><strong>🏅 <span id="completedValue">0</span> 轮</strong></div></section>
- <div class="questline"><span>🎯 <b>本轮任务</b>：找出同伴推理中的关键漏洞，并完成独立迁移。</span><span class="badge-pop" id="missionBadge">完成挑战可得 50 XP</span></div>
  <div class="layout">
   <aside class="panel side">
    <h3>学习任务进度</h3>
@@ -352,8 +350,8 @@ if(currentProfile&&currentProfile.userId&&currentProfile.nickname){$("entryGate"
 const progressKey="zhuangdong_progress_"+(currentProfile?.userId||"guest");
 let progress=(()=>{try{return JSON.parse(localStorage.getItem(progressKey))||{xp:0,completed:0,streak:0,lastDay:""};}catch(e){return{xp:0,completed:0,streak:0,lastDay:""};}})();
 function saveProgress(){localStorage.setItem(progressKey,JSON.stringify(progress));renderProgress();}
-function renderProgress(){const xp=progress.xp||0;$("xpValue").textContent=xp;$("levelValue").textContent=Math.floor(xp/100)+1;$("xpFill").style.width=(xp%100)+"%";$("streakValue").textContent=progress.streak||0;$("completedValue").textContent=progress.completed||0;}
-function awardXP(amount,reason){progress.xp=(progress.xp||0)+amount;saveProgress();$("missionBadge").textContent="✨ "+reason+" +"+amount+" XP";}
+function renderProgress(){if(!$("xpValue")||!$("levelValue")||!$("xpFill")||!$("streakValue")||!$("completedValue"))return;const xp=progress.xp||0;$("xpValue").textContent=xp;$("levelValue").textContent=Math.floor(xp/100)+1;$("xpFill").style.width=(xp%100)+"%";$("streakValue").textContent=progress.streak||0;$("completedValue").textContent=progress.completed||0;}
+function awardXP(amount,reason){progress.xp=(progress.xp||0)+amount;saveProgress();const badge=$("missionBadge");if(badge)badge.textContent="✨ "+reason+" +"+amount+" XP";}
 function completeLearningDay(){const today=new Date().toISOString().slice(0,10);if(progress.lastDay!==today){const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);progress.streak=progress.lastDay===yesterday?(progress.streak||0)+1:1;progress.lastDay=today;}progress.completed=(progress.completed||0)+1;saveProgress();}
 renderProgress();
 function getApiBase(){return $("apiBase").value.trim().replace(new RegExp("/+$"),"");}
